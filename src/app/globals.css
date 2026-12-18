@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-wine-950: #2c0b18;
+  --color-wine-900: #4a1529;   /* borgonha fechado */
+  --color-wine-800: #641e38;   /* vinho profundo */
+  --color-wine-700: #842b49;   /* bordô */
+  --color-wine-100: #f3e6ea;
+  --color-wine-50: #f9f1f3;
+  --color-nude: #f4efed;       /* nude claro */
+  --color-ash: #777178;        /* cinza sofisticado */
+  --color-canvas: #faf8f7;     /* fundo principal */
+  --color-ink: #2a1a20;
+  --color-line: #ebe4e1;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html { -webkit-text-size-adjust: 100%; }
+[class*="font-display"] { font-variant-numeric: lining-nums tabular-nums; }
+body { background: var(--color-canvas); color: var(--color-ink); font-family: var(--font-sans); font-size: 15px; }
+::selection { background: var(--color-wine-100); }
+
+@utility card { @apply rounded-2xl border border-line bg-white; }
+@utility card-pad { @apply p-5 sm:p-6; }
+@utility h-display { font-family: var(--font-display); font-variant-numeric: lining-nums; @apply font-semibold tracking-tight text-wine-900; }
+@utility label { @apply text-[13px] font-medium text-ash; }
+@utility btn { @apply inline-flex h-10 items-center justify-center gap-2 rounded-xl px-4 text-sm font-medium whitespace-nowrap transition-colors disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-wine-700; }
+@utility btn-primary { @apply btn bg-wine-900 text-white hover:bg-wine-800; }
+@utility btn-secondary { @apply btn border border-line bg-white text-ink hover:bg-nude; }
+@utility btn-ghost { @apply btn text-wine-800 hover:bg-wine-50; }
+@utility btn-danger { @apply btn text-wine-700 hover:bg-wine-50; }
+@utility btn-sm { @apply h-8 rounded-lg px-3 text-[13px]; }
+@utility input { @apply h-11 w-full rounded-xl border border-line bg-white px-3 text-[16px] sm:text-sm text-ink outline-none placeholder:text-ash/70 focus:border-wine-700 focus:ring-2 focus:ring-wine-100 disabled:bg-nude/60 disabled:text-ash; }
+@utility field { @apply flex flex-col gap-1.5; }
+@utility badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] font-medium whitespace-nowrap; }
+@utility tab { @apply -mb-px border-b-2 border-transparent px-1 pb-3 text-sm font-medium whitespace-nowrap text-ash hover:text-wine-800; }
+@utility tab-active { @apply border-wine-800 text-wine-900; }
+
+@layer components {
+  textarea.input { @apply h-auto min-h-24 py-2.5 leading-relaxed; }
+  .table { @apply w-full text-sm; }
+  .table th { @apply border-b border-line px-3 py-2.5 text-left text-[12px] font-medium text-ash; }
+  .table td { @apply border-b border-line/70 px-3 py-3 align-middle; }
+  .table tr:last-child td { @apply border-b-0; }
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
