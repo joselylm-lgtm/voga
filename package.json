@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:db": "node supabase/tests/run-sql-tests.mjs",
+    "seed:demo": "node supabase/tests/seed-demo.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -14,7 +16,8 @@
     "lucide-react": "^1.94.0",
     "next": "15.5.31",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
+    "react-dom": "19.1.0",
+    "server-only": "^0.0.1"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",
